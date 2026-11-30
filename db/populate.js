@@ -3,7 +3,7 @@ import { Client } from 'pg';
 const initialScript = `
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-  firsName VARCHAR(255) NOT NULL,
+  firstName VARCHAR(255) NOT NULL,
   lastName VARCHAR(255) NOT NULL,
   username VARCHAR(255) NOT NULL,
   member_status BOOLEAN NOT NULL DEFAULT FALSE,
