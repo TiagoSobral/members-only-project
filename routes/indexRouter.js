@@ -8,6 +8,7 @@ import { signUp } from '../controllers/signupControllers.js';
 import { newUser } from '../controllers/userController.js';
 import passport from 'passport';
 import '../authentication/passport.js';
+import { logout } from '../authentication/passport.js';
 
 const indexRouter = Router();
 const pAuthentication = passport.authenticate('local', {
@@ -29,5 +30,6 @@ indexRouter.post('/login', [
 ]);
 indexRouter.get('/sign-up', signUp);
 indexRouter.post('/sign-up', [validationSignupFields, validation, newUser]);
+indexRouter.get('/logout', logout);
 
 export { indexRouter };
