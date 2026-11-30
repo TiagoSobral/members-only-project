@@ -1,8 +1,8 @@
 import { body, validationResult } from 'express-validator';
 
 const validationLoginFields = [
-	body('loginUsername').trim().notEmpty().withMessage('username is empty'),
-	body('loginPassword').trim().notEmpty().withMessage('password is empty'),
+	body('username').trim().notEmpty().withMessage('username is empty'),
+	body('password').trim().notEmpty().withMessage('password is empty'),
 ];
 
 const validationSignupFields = [
