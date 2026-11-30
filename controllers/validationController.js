@@ -30,7 +30,7 @@ const validationSignupFields = [
 	}),
 ];
 
-function validation(req, res) {
+function validation(req, res, next) {
 	let route = req.route.path;
 	const errors = validationResult(req);
 	if (!errors.isEmpty()) {
@@ -43,6 +43,7 @@ function validation(req, res) {
 			errors: errors.array(),
 		});
 	}
+	next();
 }
 
 export { validationLoginFields, validationSignupFields, validation };
