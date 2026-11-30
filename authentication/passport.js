@@ -6,7 +6,7 @@ import { comparePassword } from './crypt.js';
 // this function checks whether the username and password match
 async function verify(username, password, done) {
 	try {
-		const { rows } = pool.query('SELECT * FROM users WHERE username = $1', [
+		const { rows } = await pool.query('SELECT * FROM users WHERE username = $1', [
 			username,
 		]);
 		const user = rows[0];
@@ -37,7 +37,7 @@ passport.serializeUser((user, done) => {
 // runs thereafter and takes the user full information and sets as req.use. id comes from serialize user.id
 passport.deserializeUser(async (id, done) => {
 	try {
-		const { rows } = pool.query('SELECT * FROM users WHERE id = $1', [id]);
+		const { rows } = await pool.query('SELECT * FROM users WHERE id = $1', [id]);
 		const user = rows[0];
 
 		done(null, user);

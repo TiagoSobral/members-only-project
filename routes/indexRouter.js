@@ -6,15 +6,27 @@ import {
 } from '../controllers/validationController.js';
 import { signUp } from '../controllers/signupControllers.js';
 import { newUser } from '../controllers/userController.js';
+import passport from 'passport';
+import '../authentication/passport.js';
 
 const indexRouter = Router();
+const pAuthentication = passport.authenticate('local', {
+	successRedirect: '/',
+	failureRedirect: '/error',
+	failureMessage: true,
+});
 
 indexRouter.get('/', (req, res) => {
-	res.render('index');
+	res.render('index', { user: req.user });
 });
-indexRouter.get('/login', [validationLoginFields, validation], (req, res) => {
-	res.render('index');
+indexRouter.get('/login', (req, res) => {
+	res.render('login');
 });
+indexRouter.post('/login', [
+	validationLoginFields,
+	validation,
+	pAuthentication,
+]);
 indexRouter.get('/sign-up', signUp);
 indexRouter.post('/sign-up', [validationSignupFields, validation, newUser]);
 
