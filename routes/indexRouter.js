@@ -20,9 +20,6 @@ const pAuthentication = passport.authenticate('local', {
 indexRouter.get('/', (req, res) => {
 	res.render('index', { user: req.user });
 });
-indexRouter.get('/login', (req, res) => {
-	res.render('login');
-});
 indexRouter.post('/login', [
 	validationLoginFields,
 	validation,
