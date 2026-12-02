@@ -1,5 +1,5 @@
-import { hashPassword } from '../authentication/crypt.js';
-import { addUser } from '../db/queries.js';
+import { comparePassword, hashPassword } from '../authentication/crypt.js';
+import { addMember, addUser } from '../db/queries.js';
 
 async function newUser(req, res) {
 	const { firstName, lastName, signupUsername, signupPassword } = req.body;
@@ -8,4 +8,9 @@ async function newUser(req, res) {
 	res.redirect('/');
 }
 
-export { newUser };
+async function changeMemberStatus(req, res) {
+	await addMember(req.user.id);
+	res.redirect('/');
+}
+
+export { newUser, changeMemberStatus };

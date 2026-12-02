@@ -8,7 +8,18 @@
 	<body>
     <% if (locals.user) {%>
       <h1>WELCOME BACK <%= user.username %></h1>
-      <a href="/join">Join membership</a>
+      <% if (locals.user.member_status === false) {%>
+        <form action="/join" method="post">
+          <label for="memberPassword">member password: </label>
+          <input type="password" name="memberPassword" id="memberPassword">
+          <button type="submit">join</button>
+        </form>
+        <% if (locals.error) {%>
+         <h5>wrong password try again</h5>
+        <% } %>
+      <% } else { %>
+          <h1>Thank you for being a member of our club!</h1>
+      <% } %>
       <a href="/logout">log out</a>
     <% } else { %>
       <h1>Login</h1>

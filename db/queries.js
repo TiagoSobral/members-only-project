@@ -7,4 +7,11 @@ async function addUser(firstName, lastName, userName, member_status, password) {
 	);
 }
 
-export { addUser };
+async function addMember(id) {
+	await pool.query(`UPDATE users SET member_status = $1 WHERE id = $2`, [
+		true,
+		id,
+	]);
+}
+
+export { addUser, addMember };

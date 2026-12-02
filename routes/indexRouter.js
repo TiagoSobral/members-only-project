@@ -5,7 +5,7 @@ import {
 	validationSignupFields,
 } from '../controllers/validationController.js';
 import { signUp } from '../controllers/signupControllers.js';
-import { newUser } from '../controllers/userController.js';
+import { changeMemberStatus, newUser } from '../controllers/userController.js';
 import passport from 'passport';
 import '../authentication/passport.js';
 import { logout } from '../authentication/passport.js';
@@ -27,6 +27,7 @@ indexRouter.post('/login', [
 ]);
 indexRouter.get('/sign-up', signUp);
 indexRouter.post('/sign-up', [validationSignupFields, validation, newUser]);
+indexRouter.post('/join', changeMemberStatus);
 indexRouter.get('/logout', logout);
 
 export { indexRouter };
