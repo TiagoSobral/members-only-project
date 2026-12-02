@@ -8,9 +8,8 @@ async function hashPassword(password) {
 	return hash;
 }
 
-async function comparePassword(password) {
-	const hash = await hashPassword(password);
-	const match = await bcrypt.compare(password, hash);
+async function comparePassword(tryPassword, userPassword) {
+	const match = await bcrypt.compare(tryPassword, userPassword);
 	return match;
 }
 

@@ -10,7 +10,7 @@ async function verify(username, password, done) {
 			username,
 		]);
 		const user = rows[0];
-		const isValid = await comparePassword(password);
+		const isValid = await comparePassword(password, user.user_password);
 
 		if (!user) {
 			return done(null, false, { message: 'Incorrect username' });
