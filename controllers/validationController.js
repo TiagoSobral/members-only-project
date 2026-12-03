@@ -1,4 +1,5 @@
 import { body, validationResult } from 'express-validator';
+import passport from 'passport';
 
 const validationLoginFields = [
 	body('username').trim().notEmpty().withMessage('username is empty'),
@@ -52,14 +53,32 @@ function validation(req, res, next) {
 	next();
 }
 
+/* 
+-> the following function came to be due to needing to use verify messages
+to populate view. 
+-> passport.authenticate has a callback option that accesses the messages sent by done() 
+-> for this callback to work req.login has to be called since we are manually checking the login validation
+*/
+function authenticationPa(req, res, next) {
+	passport.authenticate(
+		'local',
+		{
+			successRedirect: '/',
+			failureMessage: true,
+		},
+		(err, user, info) => {
+			if (!user) {
+				res.render('index', { errors: [{ msg: info.msg }] });
+			}
+			req.login(user, next);
+		},
+	)(req, res, next);
+}
+
 export {
 	validationLoginFields,
 	validationSignupFields,
 	memberPasswordField,
 	validation,
+	authenticationPa,
 };
-
-/* 
-problem trying to make validation reusable
-probably have to create two error handling middlewares so i can render the specific pages i need 
-*/

@@ -13,10 +13,10 @@ async function verify(username, password, done) {
 		const isValid = await comparePassword(password, user.user_password);
 
 		if (!user) {
-			return done(null, false, { message: 'Incorrect username' });
+			return done(null, false, { msg: 'Incorrect username' });
 		}
 		if (!isValid) {
-			return done(null, false, { message: 'Incorrect password' });
+			return done(null, false, { msg: 'Incorrect password' });
 		}
 		return done(null, user);
 		// user is passed through serialize as part of passport
