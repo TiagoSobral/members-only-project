@@ -9,6 +9,7 @@
     <% if (locals.user) {%>
       <h1>welcome back <%= user.username %></h1>
       <%- include('partials/joinform') %>
+       <a href="/newmessage">create new message</a>
       <a href="/logout">log out</a>
     <% } else { %>
       <%- include('partials/login') %>

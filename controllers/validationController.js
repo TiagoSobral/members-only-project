@@ -1,6 +1,8 @@
 import { body, validationResult } from 'express-validator';
 import passport from 'passport';
 
+/* ---- VALIDATION CHAIN ---- */
+
 const validationLoginFields = [
 	body('username').trim().notEmpty().withMessage('username is empty'),
 	body('password').trim().notEmpty().withMessage('password is empty'),
@@ -42,6 +44,17 @@ const memberPasswordField = [
 		.withMessage('wrong password'),
 ];
 
+const messageValidationField = [
+	body('newmessage')
+		.trim()
+		.notEmpty()
+		.withMessage('message box is empty')
+		.isLength({ min: 4, max: 200 })
+		.withMessage('message has to be between 4 and 200 characters'),
+];
+
+/* ----VALIDATION STRATEGY FUNCTION---- */
+
 function validation(req, res, next) {
 	let route = req.route.path;
 	const errors = validationResult(req);
@@ -52,6 +65,8 @@ function validation(req, res, next) {
 	}
 	next();
 }
+
+/* --PASSPORT AUTHENTICATION FUNCTION-- */
 
 /* 
 -> the following function came to be due to needing to use verify messages
@@ -71,6 +86,7 @@ function authenticationPa(req, res, next) {
 			if (err) return next(err);
 
 			return req.login(user, () => {
+				// res.redirect has to be called otherwise cannot post will be thrown
 				res.redirect('/');
 			});
 		},
@@ -83,4 +99,5 @@ export {
 	memberPasswordField,
 	validation,
 	authenticationPa,
+	messageValidationField,
 };

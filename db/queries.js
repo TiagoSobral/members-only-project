@@ -14,4 +14,11 @@ async function addMember(id) {
 	]);
 }
 
-export { addUser, addMember };
+async function addMessage(userId, message) {
+	await pool.query(
+		`INSERT INTO messages(user_id, message_text) VALUES($1, $2) `,
+		[userId, message],
+	);
+}
+
+export { addUser, addMember, addMessage };
