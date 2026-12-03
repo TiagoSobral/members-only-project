@@ -7,29 +7,11 @@
 	</head>
 	<body>
     <% if (locals.user) {%>
-      <h1>WELCOME BACK <%= user.username %></h1>
-      <% if (locals.user.member_status === false) {%>
-        <form action="/join" method="post">
-          <label for="memberPassword">member password: </label>
-          <input type="password" name="memberPassword" id="memberPassword">
-          <button type="submit">join</button>
-        </form>
-        <% if (locals.error) {%>
-         <h5>wrong password try again</h5>
-        <% } %>
-      <% } else { %>
-          <h1>Thank you for being a member of our club!</h1>
-      <% } %>
+      <h1>welcome back <%= user.username %></h1>
+      <%- include('partials/joinform') %>
       <a href="/logout">log out</a>
     <% } else { %>
-      <h1>Login</h1>
-      <form action="/login" method="post">
-        <label for="username"></label>
-        <input type="email" id="username" name="username" placeholder="username" />
-        <label for="password"></label>
-        <input type="password" name="password" id="password" />
-        <button type="submit">login</button>
-      </form>
+      <%- include('partials/login') %>
       <%- include('partials/errors') %>
       <a href="/sign-up">sign up</a>
     <% } %>
