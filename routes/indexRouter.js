@@ -32,6 +32,9 @@ indexRouter.post('/sign-up', [validationSignupFields, validation, newUser]);
 
 indexRouter.post('/join', changeMemberStatus);
 
+indexRouter.get('/new-message', (req, res) => {
+	res.render('newmessage');
+});
 indexRouter.post('/new-message', [
 	messageValidationField,
 	validation,
