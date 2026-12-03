@@ -67,10 +67,12 @@ function authenticationPa(req, res, next) {
 			failureMessage: true,
 		},
 		(err, user, info) => {
-			if (!user) {
-				res.render('index', { errors: [{ msg: info.msg }] });
-			}
-			req.login(user, next);
+			if (!user) return res.render('index', { errors: [{ msg: info.msg }] });
+			if (err) return next(err);
+
+			return req.login(user, () => {
+				res.redirect('/');
+			});
 		},
 	)(req, res, next);
 }
