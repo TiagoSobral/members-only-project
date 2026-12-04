@@ -21,4 +21,13 @@ async function addMessage(userId, message) {
 	);
 }
 
-export { addUser, addMember, addMessage };
+async function getAllMessages() {
+	const { rows } = await pool.query(
+		`SELECT users.firstname, users.lastname, messages.message_text as message, messages.message_date as date 
+			FROM messages 
+			LEFT JOIN users on users.id = messages.user_id; `,
+	);
+	return rows;
+}
+
+export { addUser, addMember, addMessage, getAllMessages };

@@ -1,0 +1,9 @@
+<ul class="member-messages">
+  <% locals.messages.forEach((message) =>  { %>
+    <ul class="message">
+      <li><%= message.message %></li>
+      <li><%= message.date %></li>
+      <li>author: <%= message.firstname %> <%= message.lastname %></li>
+    </ul>
+  <% }) %>
+</ul>
