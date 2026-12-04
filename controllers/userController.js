@@ -1,5 +1,10 @@
 import { hashPassword } from '../authentication/crypt.js';
-import { addMember, addMessage, addUser } from '../db/queries.js';
+import {
+	addMember,
+	addMessage,
+	addUser,
+	getAllMessages,
+} from '../db/queries.js';
 
 async function newUser(req, res) {
 	const { firstName, lastName, signupUsername, signupPassword } = req.body;
@@ -15,9 +20,14 @@ async function changeMemberStatus(req, res) {
 
 async function newMessage(req, res) {
 	const userId = req.user.id;
-	const message = req.body.newMessage;
+	const message = req.body.newmessage;
 	await addMessage(userId, message);
 	res.redirect('/');
 }
 
-export { newUser, changeMemberStatus, newMessage };
+async function getHomePageInfo(req, res) {
+	const messagesArray = await getAllMessages();
+	res.render('index', { user: req.user, messages: messagesArray });
+}
+
+export { newUser, changeMemberStatus, newMessage, getHomePageInfo };

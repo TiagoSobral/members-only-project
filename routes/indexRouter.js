@@ -9,6 +9,7 @@ import {
 import { signUp } from '../controllers/signupControllers.js';
 import {
 	changeMemberStatus,
+	getHomePageInfo,
 	newMessage,
 	newUser,
 } from '../controllers/userController.js';
@@ -17,9 +18,7 @@ import { logout } from '../authentication/passport.js';
 
 const indexRouter = Router();
 
-indexRouter.get('/', (req, res) => {
-	res.render('index', { user: req.user });
-});
+indexRouter.get('/', getHomePageInfo);
 
 indexRouter.post('/login', [
 	validationLoginFields,
