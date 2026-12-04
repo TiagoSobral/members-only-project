@@ -23,7 +23,7 @@ async function addMessage(userId, message) {
 
 async function getAllMessages() {
 	const { rows } = await pool.query(
-		`SELECT users.firstname, users.lastname, messages.message_text as message, messages.message_date as date 
+		`SELECT users.firstname, users.lastname, messages.message_text as text, messages.message_date as date 
 			FROM messages 
 			LEFT JOIN users on users.id = messages.user_id; `,
 	);
