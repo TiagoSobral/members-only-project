@@ -27,7 +27,10 @@ async function newMessage(req, res) {
 
 async function getHomePageInfo(req, res) {
 	const messagesArray = await getAllMessages();
-	res.render('index', { user: req.user, messages: messagesArray });
+	if (req.user) {
+		res.render('index', { user: req.user, messages: messagesArray });
+	}
+	res.render('index', { messages: messagesArray });
 }
 
 export { newUser, changeMemberStatus, newMessage, getHomePageInfo };

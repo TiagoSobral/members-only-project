@@ -6,20 +6,8 @@
 		<title>Members Only</title>
 	</head>
 	<body>
-    <% if (locals.user) {%>
-      <h1>welcome back <%= user.username %></h1>
-      <%- include('partials/joinform') %>
-      <% if (locals.user.member_status === true) {%>
-        <%- include('partials/msgsMember') %>
-      <% } else { %>
-        <%- include('partials/msgsNonMember') %>
-      <% } %>
-       <a href="/new-message">create new message</a>
-      <a href="/logout">log out</a>
-    <% } else { %>
-      <%- include('partials/login') %>
-      <%- include('partials/errors') %>
-      <a href="/sign-up">sign up</a>
-    <% } %>
+		<%- include('partials/navbar') %>
+		<main><%- include('partials/messages') %></main>
+		<footer></footer>
 	</body>
 </html>

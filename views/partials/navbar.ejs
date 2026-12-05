@@ -1,0 +1,15 @@
+<header>
+<ul>
+	  <li><a href="/">home</a></li>
+  <% if (locals.user) { %>
+    <li>welcome back <%- locals.user.firstname %></li>
+    <% if (locals.user.member_status === false) {%>
+      <li><a href="/join">join as member</a></li>
+    <% } %>
+     <li><a href="/logout">log out</a></li>
+  <% } else {%>
+	  <li><a href="/login">login</a></li>
+	  <li><a href="/sign-up">sign up</a></li>
+  <% } %>
+</ul>
+</header>
