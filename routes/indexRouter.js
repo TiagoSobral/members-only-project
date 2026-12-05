@@ -20,6 +20,9 @@ const indexRouter = Router();
 
 indexRouter.get('/', getHomePageInfo);
 
+indexRouter.get('/login', (req, res) => {
+	res.render('login');
+});
 indexRouter.post('/login', [
 	validationLoginFields,
 	validation,
