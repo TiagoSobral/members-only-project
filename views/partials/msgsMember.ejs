@@ -4,6 +4,13 @@
       <li><%= message.text %></li>
       <li><%= message.date %></li>
       <li>author: <%= message.firstname %> <%= message.lastname %></li>
+      <% if (locals.user.admin == true) { %>
+      <li>
+        <form action="/delete/<%- locals.message.id %>" method="post">
+          <button type="submit">x</button>
+        </form>
+      </li>
+      <% } %>
     </ul>
   <% }) %>
 </ul>
