@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS users(
   lastName VARCHAR(255) NOT NULL,
   username VARCHAR(255) NOT NULL,
   member_status BOOLEAN NOT NULL DEFAULT FALSE,
+  admin BOOLEAN NOT NULL DEFAULT FALSE,
   user_password VARCHAR(255) NOT NULL
 );
 
@@ -16,7 +17,6 @@ CREATE TABLE IF NOT EXISTS messages  (
   message_text TEXT NOT NULL,
   message_date DATE DEFAULT CURRENT_DATE
 );
-
 `;
 
 async function main() {

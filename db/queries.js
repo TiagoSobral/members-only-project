@@ -1,9 +1,16 @@
 import { pool } from './pool.js';
 
-async function addUser(firstName, lastName, userName, member_status, password) {
+async function addUser(
+	firstName,
+	lastName,
+	userName,
+	member_status,
+	admin,
+	password,
+) {
 	await pool.query(
-		`INSERT INTO users(firstName, lastName, username, member_status, user_password) VALUES($1, $2, $3, $4, $5)`,
-		[firstName, lastName, userName, member_status, password],
+		`INSERT INTO users(firstName, lastName, username, member_status, admin, user_password) VALUES($1, $2, $3, $4, $5, $6)`,
+		[firstName, lastName, userName, member_status, admin, password],
 	);
 }
 
