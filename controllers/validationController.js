@@ -53,6 +53,17 @@ const messageValidationField = [
 		.withMessage('message has to be between 4 and 200 characters'),
 ];
 
+const adminValidation = [
+	body('admin-password')
+		.trim()
+		.notEmpty()
+		.withMessage('field is empty')
+		.custom((value) => {
+			return value === process.env.ADMIN_PASSWORD;
+		})
+		.withMessage('try again'),
+];
+
 /* ----VALIDATION STRATEGY FUNCTION---- */
 
 function validation(req, res, next) {
@@ -100,4 +111,5 @@ export {
 	validation,
 	authenticationPa,
 	messageValidationField,
+	adminValidation,
 };

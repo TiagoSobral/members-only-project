@@ -4,6 +4,7 @@ import {
 	addMessage,
 	addUser,
 	getAllMessages,
+	setUserAsAdmin,
 } from '../db/queries.js';
 
 async function newUser(req, res) {
@@ -33,4 +34,16 @@ async function getHomePageInfo(req, res) {
 	res.render('index', { messages: messagesArray });
 }
 
-export { newUser, changeMemberStatus, newMessage, getHomePageInfo };
+async function addAdminStatus(req, res) {
+	const id = req.user.id;
+	await setUserAsAdmin(id);
+	res.redirect('/');
+}
+
+export {
+	newUser,
+	changeMemberStatus,
+	newMessage,
+	getHomePageInfo,
+	addAdminStatus,
+};

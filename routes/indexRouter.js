@@ -5,9 +5,11 @@ import {
 	validationLoginFields,
 	validationSignupFields,
 	messageValidationField,
+	adminValidation,
 } from '../controllers/validationController.js';
 import { signUp } from '../controllers/signupControllers.js';
 import {
+	addAdminStatus,
 	changeMemberStatus,
 	getHomePageInfo,
 	newMessage,
@@ -42,6 +44,8 @@ indexRouter.post('/new-message', [
 	validation,
 	newMessage,
 ]);
+
+indexRouter.post('/admin', [adminValidation, validation, addAdminStatus]);
 
 indexRouter.get('/logout', logout);
 

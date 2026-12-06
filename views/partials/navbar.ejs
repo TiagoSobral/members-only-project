@@ -6,7 +6,12 @@
     <% if (locals.user.member_status === false) {%>
       <li><a href="/join">join as member</a></li>
     <% } %>
-     <li><a href="/logout">log out</a></li>
+    <% if (locals.user.admin === false) { %>
+     <li><button onclick="admin.showModal()">admin</button></li>
+    <% } else {%>
+      <li><a href="/adminoff">admin off</a></li>
+    <% }  %>
+      <li><a href="/logout">log out account</a></li>
   <% } else {%>
 	  <li><a href="/login">login</a></li>
 	  <li><a href="/sign-up">sign up</a></li>
