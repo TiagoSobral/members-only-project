@@ -37,8 +37,8 @@ async function getAllMessages() {
 	return rows;
 }
 
-async function setUserAsAdmin(id) {
-	await pool.query(`UPDATE users SET admin = $1 WHERE id = $2`, [true, id]);
+async function setUserAsAdmin(id, value) {
+	await pool.query(`UPDATE users SET admin = $1 WHERE id = $2`, [value, id]);
 }
 
 export { addUser, addMember, addMessage, getAllMessages, setUserAsAdmin };

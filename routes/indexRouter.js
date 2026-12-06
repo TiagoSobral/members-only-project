@@ -46,6 +46,7 @@ indexRouter.post('/new-message', [
 ]);
 
 indexRouter.post('/admin', [adminValidation, validation, addAdminStatus]);
+indexRouter.post('/adminoff', addAdminStatus);
 
 indexRouter.get('/logout', logout);
 

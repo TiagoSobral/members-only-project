@@ -36,7 +36,12 @@ async function getHomePageInfo(req, res) {
 
 async function addAdminStatus(req, res) {
 	const id = req.user.id;
-	await setUserAsAdmin(id);
+	const route = req.route.path;
+	if (route === '/adminoff') {
+		await setUserAsAdmin(id, false);
+	} else {
+		await setUserAsAdmin(id, true);
+	}
 	res.redirect('/');
 }
 

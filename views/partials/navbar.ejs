@@ -9,7 +9,11 @@
     <% if (locals.user.admin === false) { %>
      <li><button onclick="admin.showModal()">admin</button></li>
     <% } else {%>
-      <li><a href="/adminoff">admin off</a></li>
+      <li>
+        <form action="/adminoff" method="post">
+          <button type="submit">admin off</button>
+        </form>
+    </li>
     <% }  %>
       <li><a href="/logout">log out account</a></li>
   <% } else {%>
