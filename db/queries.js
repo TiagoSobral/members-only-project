@@ -30,7 +30,7 @@ async function addMessage(userId, message) {
 
 async function getAllMessages() {
 	const { rows } = await pool.query(
-		`SELECT users.firstname, users.lastname, messages.message_text as text, messages.message_date as date 
+		`SELECT messages.id, users.firstname, users.lastname, messages.message_text as text, messages.message_date as date 
 			FROM messages 
 			LEFT JOIN users on users.id = messages.user_id; `,
 	);
@@ -41,4 +41,15 @@ async function setUserAsAdmin(id, value) {
 	await pool.query(`UPDATE users SET admin = $1 WHERE id = $2`, [value, id]);
 }
 
-export { addUser, addMember, addMessage, getAllMessages, setUserAsAdmin };
+async function deleteMessage(id) {
+	await pool.query(`DELETE FROM messages WHERE id = $1`, [id]);
+}
+
+export {
+	addUser,
+	addMember,
+	addMessage,
+	getAllMessages,
+	setUserAsAdmin,
+	deleteMessage,
+};

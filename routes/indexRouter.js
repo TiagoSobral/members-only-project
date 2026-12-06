@@ -11,6 +11,7 @@ import { signUp } from '../controllers/signupControllers.js';
 import {
 	addAdminStatus,
 	changeMemberStatus,
+	eraseMessage,
 	getHomePageInfo,
 	newMessage,
 	newUser,
@@ -47,6 +48,8 @@ indexRouter.post('/new-message', [
 
 indexRouter.post('/admin', [adminValidation, validation, addAdminStatus]);
 indexRouter.post('/adminoff', addAdminStatus);
+
+indexRouter.post('/delete/:id', eraseMessage);
 
 indexRouter.get('/logout', logout);
 
