@@ -11,7 +11,7 @@
       <% if (locals.user.admin == true) { %>
       <li>
         <form action="/delete/<%= message.id %>" method="post">
-          <button type="submit">x</button>
+          <button type="submit" class="deleteBtn"></button>
         </form>
       </li>
       <% } %>

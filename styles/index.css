@@ -150,9 +150,34 @@ header button {
 	grid-row: 3/4;
 }
 
-.message button {
+/* FOOTER */
+
+footer > ul {
+	padding: 2rem;
+	display: grid;
+	grid-template-rows: repeat(2, 1fr);
+	justify-items: center;
+	align-items: center;
+	text-align: center;
+	gap: 0.5rem;
+}
+
+/* SVGS */
+
+.github {
+	display: block;
+	height: 25px;
+	width: 25px;
+	background-image: url(assets/github.svg);
+	background-size: contain;
+}
+
+.deleteBtn {
+	background-color: inherit;
 	border-style: none;
 	border-radius: 0.5rem;
-	background-color: rgb(249, 233, 214);
-	color: rosybrown;
+	height: 25px;
+	width: 25px;
+	background-image: url(assets/delete.svg);
+	background-size: contain;
 }
