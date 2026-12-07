@@ -1,5 +1,5 @@
 <section class="messages">
-  <a href="/new-message">create new message</a>
+  <h1>Club Messages</h1>
   <% if (locals.user && locals.user.member_status === true) {%>
     <%- include('msgsMember') %>
   <% } else { %>
