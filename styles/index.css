@@ -4,7 +4,7 @@
 body {
 	font-family: 'coolvetica';
 	display: grid;
-	grid-template-rows: 1fr 2fr 1fr;
+	grid-template-rows: 100px 2fr 100px;
 	background: linear-gradient(
 		135deg in oklch,
 		oklch(30% 0.0358 30.2) 0%,
@@ -56,6 +56,7 @@ header > ul {
 header > ul > li:first-of-type {
 	justify-self: start;
 	padding: 1rem;
+	padding-left: 4rem;
 }
 
 header > ul,
@@ -109,25 +110,24 @@ header > ul > li:not(header > ul > li:nth-child(2)):hover {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
 	align-items: center;
+	justify-items: center;
+	padding: 2rem;
 }
 
 .messages > h1:first-of-type {
-	padding-left: 4rem;
 	font-size: 3rem;
-}
-
-.member-messages,
-.non-member-messages,
-.new-message {
-	padding-left: 4rem;
+	grid-column: 1/2;
 }
 
 .member-messages,
 .non-member-messages {
 	display: grid;
+	grid-template-rows: repeat(3, 1fr);
 	gap: 0.8rem;
-	padding-top: 2rem;
-	padding-bottom: 2rem;
+	padding: 2rem;
+	overflow-y: hidden;
+	grid-column: 1/-1;
+	grid-auto-flow: column;
 }
 
 .new-message > a {
@@ -152,6 +152,12 @@ header > ul > li:not(header > ul > li:nth-child(2)):hover {
 	border-width: 0.05rem;
 	border-radius: 0.5rem;
 	box-shadow: 0.1rem 0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 0.12);
+	max-width: 500px;
+	max-height: 200px;
+}
+
+.message li:nth-child(2) {
+	grid-column: 2/ 3;
 }
 
 .message li:nth-child(5) {
@@ -217,4 +223,13 @@ footer > ul {
 .deleteBtn:hover,
 .home:hover {
 	scale: 1.2;
+}
+
+/* GLOSSY FINISH */
+
+footer,
+.message,
+header > ul {
+	background: rgba(255, 255, 255, 0.083);
+	backdrop-filter: blur(5px);
 }
