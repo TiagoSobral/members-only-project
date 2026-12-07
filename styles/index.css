@@ -43,11 +43,14 @@ body {
 	color: rgb(249, 233, 214);
 }
 
+/* NAVIGATION BAR */
+
 header > ul {
 	display: grid;
 	grid-template-columns: 4fr 1.2fr repeat(2, 1fr);
 	align-items: center;
 	justify-items: center;
+	padding: 1rem;
 }
 
 header > ul > li:first-of-type {
@@ -76,4 +79,80 @@ header button {
 	border-style: none;
 	background-color: inherit;
 	color: inherit;
+}
+
+header li,
+header button {
+	font-size: 1.1rem;
+}
+
+/* MAIN ELEMENT */
+
+.messages {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	align-items: center;
+}
+
+.messages > h1:first-of-type {
+	padding-left: 4rem;
+	font-size: 3rem;
+}
+
+.member-messages,
+.non-member-messages,
+.new-message {
+	padding-left: 4rem;
+}
+
+.member-messages,
+.non-member-messages {
+	padding-top: 2rem;
+	padding-bottom: 2rem;
+}
+
+.new-message > a {
+	font-size: 1.2rem;
+	background-color: rgb(188, 142, 124);
+	padding: 0.5rem;
+	border-radius: 0.5rem;
+	box-shadow: 0.1rem 0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 0.12);
+}
+
+.new-message a:hover {
+	color: rosybrown;
+	background-color: rgb(249, 233, 214);
+}
+
+.message {
+	display: grid;
+	grid-template-columns: 1fr 2fr 0.5fr;
+	grid-template-rows: 1fr repeat(2, 0.5fr);
+	padding-bottom: 2.5rem;
+}
+
+.message li:nth-child(5) {
+	grid-column: 1/ 4;
+}
+
+.message li:nth-child(4),
+.message li:nth-child(6) {
+	grid-column: 2/4;
+}
+
+.message li:last-of-type {
+	grid-column: 3/4;
+	grid-row: 1/2;
+}
+
+.message li:nth-child(5),
+.message li:nth-child(6) {
+	grid-row: 3/4;
+}
+
+.message button {
+	border-style: none;
+	border-radius: 0.5rem;
+	background-color: rgb(249, 233, 214);
+	color: rosybrown;
 }
