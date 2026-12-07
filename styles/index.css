@@ -1,0 +1,79 @@
+@import url(./reset.css);
+@import url(./fonts.css);
+
+body {
+	font-family: 'coolvetica';
+	display: grid;
+	grid-template-rows: 1fr 3fr 1fr;
+	background: linear-gradient(
+		135deg in oklch,
+		oklch(30% 0.0358 30.2) 0%,
+		oklch(31.43% 0.0365 30.61) 3.2%,
+		oklch(33.24% 0.0375 31.14) 6.5%,
+		oklch(35.38% 0.0387 31.77) 9.7%,
+		oklch(37.8% 0.0401 32.48) 12.9%,
+		oklch(40.44% 0.0416 33.25) 16.1%,
+		oklch(43.25% 0.0432 34.08) 19.4%,
+		oklch(46.16% 0.0448 34.93) 22.6%,
+		oklch(49.14% 0.0463 35.79) 25.8%,
+		oklch(52.11% 0.0479 36.65) 29%,
+		oklch(55.04% 0.0492 37.48) 32.3%,
+		oklch(57.85% 0.0504 38.26) 35.5%,
+		oklch(60.5% 0.0514 38.99) 38.7%,
+		oklch(62.94% 0.0521 39.63) 41.9%,
+		oklch(65.1% 0.0525 40.18) 45.2%,
+		oklch(66.94% 0.0525 40.61) 48.4%,
+		oklch(68.42% 0.0521 40.91) 51.6%,
+		oklch(69.66% 0.0512 41.1) 54.8%,
+		oklch(70.72% 0.0499 41.21) 58.1%,
+		oklch(71.59% 0.0482 41.23) 61.3%,
+		oklch(72.32% 0.0462 41.19) 64.5%,
+		oklch(72.9% 0.044 41.09) 67.7%,
+		oklch(73.36% 0.0417 40.95) 71%,
+		oklch(73.72% 0.0392 40.77) 74.2%,
+		oklch(74% 0.0366 40.57) 77.4%,
+		oklch(74.22% 0.0341 40.35) 80.6%,
+		oklch(74.38% 0.0317 40.12) 83.9%,
+		oklch(74.52% 0.0294 39.91) 87.1%,
+		oklch(74.65% 0.0272 39.72) 90.3%,
+		oklch(74.79% 0.0254 39.55) 93.5%,
+		oklch(74.96% 0.0238 39.42) 96.8%,
+		oklch(75.17% 0.0227 39.35) 100%
+	);
+	color: rgb(249, 233, 214);
+}
+
+header > ul {
+	display: grid;
+	grid-template-columns: 4fr 1.2fr repeat(2, 1fr);
+	align-items: center;
+	justify-items: center;
+}
+
+header > ul > li:first-of-type {
+	justify-self: start;
+	padding: 1rem;
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+}
+
+a:visited,
+a:active {
+	color: inherit;
+}
+
+header a {
+	padding: 0.5rem;
+	border-radius: 0.5rem;
+}
+
+header button {
+	padding: 0.5rem;
+	border-radius: 0.5rem;
+	border-style: none;
+	background-color: inherit;
+	color: inherit;
+}
