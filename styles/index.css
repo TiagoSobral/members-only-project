@@ -2,6 +2,7 @@
 @import url(./fonts.css);
 @import url(./new-message.css);
 @import url(./sign-up.css);
+@import url(./login.css);
 
 body {
 	font-family: 'coolvetica';

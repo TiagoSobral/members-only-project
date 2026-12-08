@@ -1,0 +1,48 @@
+.login {
+	display: flex;
+	flex-direction: column;
+	padding: 4rem;
+	gap: 2rem;
+}
+
+.login > form {
+	display: grid;
+	grid-template-columns: repeat(3, 200px);
+	gap: 0.5rem;
+}
+
+.login input {
+	border-radius: 0.5rem;
+	border-style: none;
+	background: rgba(255, 255, 255, 0.457);
+	backdrop-filter: blur(5px);
+	padding: 0.5rem;
+	color: inherit;
+}
+
+.login input::placeholder {
+	color: inherit;
+}
+
+.login button:hover {
+	scale: 1.02;
+	color: rosybrown;
+	background-color: rgb(249, 233, 214);
+}
+
+.login button {
+	grid-column: 3/4;
+	grid-row: 2/3;
+	border-radius: 0.5rem;
+	border-style: none;
+	color: inherit;
+	background-color: rgb(188, 142, 124);
+	box-shadow: 0.1rem 0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 0.12);
+	padding: 0.5rem 1rem;
+}
+
+.login #username,
+.login #password,
+.login button {
+	grid-row: 1/2;
+}
