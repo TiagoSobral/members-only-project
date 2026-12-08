@@ -10,6 +10,9 @@
 		<header>
 			<ul>
 				<li><a href="/" class="home"></a></li>
+				<% if (locals.user) { %>
+				 <li>welcome back <%=locals.user.firstName %></li>
+				<% } %>
 			</ul>
 		</header>
 		<main class="sign-up">
