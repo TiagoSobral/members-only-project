@@ -1,0 +1,67 @@
+.sign-up {
+	display: flex;
+	flex-direction: column;
+	padding: 4rem;
+	gap: 2rem;
+}
+
+.sign-up > form {
+	display: grid;
+	grid-template-rows: repeat(2, 2rem);
+	grid-template-columns: repeat(3, 200px);
+	gap: 0.5rem;
+}
+
+#signupUsername {
+	grid-column: 1/2;
+	grid-row: 1/2;
+}
+
+#firstName {
+	grid-column: 2/3;
+	grid-row: 1/2;
+}
+
+#lastName {
+	grid-column: 3/4;
+	grid-row: 1/2;
+}
+
+#signupPassword {
+	grid-column: 1/2;
+	grid-row: 2/3;
+}
+
+#confirmPassword {
+	grid-column: 2/3;
+	grid-row: 2/3;
+}
+
+.sign-up button {
+	grid-column: 3/4;
+	grid-row: 2/3;
+	border-radius: 0.5rem;
+	border-style: none;
+	color: inherit;
+	background-color: rgb(188, 142, 124);
+	box-shadow: 0.1rem 0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 0.12);
+}
+
+.sign-up input {
+	border-radius: 0.5rem;
+	border-style: none;
+	background: rgba(255, 255, 255, 0.457);
+	backdrop-filter: blur(5px);
+	padding: 0.5rem;
+	color: inherit;
+}
+
+.sign-up input::placeholder {
+	color: inherit;
+}
+
+.sign-up button:hover {
+	scale: 1.02;
+	color: rosybrown;
+	background-color: rgb(249, 233, 214);
+}
